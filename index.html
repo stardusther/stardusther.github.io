@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Esther García · Ingeniera informática</title>
+<meta name="description" content="Esther García, ingeniera informática en Granada. Apps web e IA local.">
+<meta property="og:title" content="Esther García · Ingeniera informática">
+<meta property="og:description" content="Apps web e IA local. Herramientas útiles, hechas con cariño.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233b3355'/%3E%3Cpath d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='%23ffe4d0'/%3E%3C/svg%3E">
+<style>
+  /* Paleta «Atardecer»: lila, ciruela y melocotón. Sin recursos externos. */
+  :root{
+    --noche:#3b3355;--ciruela:#5b3f5f;--malva:#8a5a7a;--melocoton:#e8a87c;--crema:#fff7ed;
+    --fondo:#fbf7f3;--tarjeta:#ffffff;--tinta:#2d2438;--suave:#6b5f72;--linea:#eadfd6;
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--fondo:#1d1826;--tarjeta:#271f33;--tinta:#f4ecf3;--suave:#bfb1c4;--linea:#3a2f47}
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--fondo);color:var(--tinta);font-family:var(--sans);font-size:17px;line-height:1.6}
+  a{color:inherit}
+  .envoltorio{max-width:980px;margin:0 auto;padding:0 20px}
+
+  /* Cabecera */
+  .cielo{position:relative;overflow:hidden;color:var(--crema);
+    background:linear-gradient(180deg,var(--noche) 0%,var(--malva) 62%,var(--melocoton) 100%);padding:28px 0 120px}
+  .cielo nav{display:flex;align-items:center;gap:18px;font-size:15px}
+  .cielo nav .marca{font-family:var(--serif);font-weight:700;font-size:18px;text-decoration:none;margin-right:auto}
+  .cielo nav a{text-decoration:none;opacity:.85}.cielo nav a:hover{opacity:1}
+  .idioma{border:1px solid rgba(255,247,237,.5);background:transparent;color:inherit;border-radius:999px;padding:4px 12px;font:inherit;font-size:14px;cursor:pointer}
+  .hero{position:relative;z-index:2;padding-top:72px}
+  .hero h1{font-family:var(--serif);font-size:clamp(44px,8vw,76px);line-height:1.05;margin:0 0 12px;font-weight:700}
+  .hero p.linea{font-family:var(--serif);font-style:italic;font-size:clamp(19px,2.6vw,25px);margin:0 0 26px;color:#ffe4d0}
+  .botones{display:flex;gap:10px;flex-wrap:wrap}
+  .boton{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}
+  .boton.lleno{background:var(--crema);color:var(--noche)}
+  .boton.borde{border:1px solid rgba(255,247,237,.6)}
+  /* Luna creciente: un círculo transparente cuya sombra dibuja la media luna */
+  .luna{position:absolute;right:10%;top:104px;width:84px;height:84px;border-radius:50%;background:transparent;
+    box-shadow:-20px 12px 0 0 #fff1d6;filter:drop-shadow(0 0 22px rgba(255,241,214,.45))}
+  .estrella{position:absolute;color:#fff7ed;animation:brillo 4.5s ease-in-out infinite}
+  @keyframes brillo{0%,100%{opacity:.35}50%{opacity:1}}
+  @media (prefers-reduced-motion:reduce){.estrella{animation:none}}
+  .colinas{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:110px;display:block}
+
+  /* Secciones */
+  section{padding:56px 0 8px}
+  h2{font-family:var(--serif);font-size:30px;margin:0 0 18px;display:flex;align-items:center;gap:10px}
+  .sobre p{max-width:720px;font-size:18px;color:var(--tinta)}
+  .proyectos{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px}
+  .proyecto{background:var(--tarjeta);border:1px solid var(--linea);border-radius:18px;padding:22px 22px 18px;display:flex;flex-direction:column;gap:8px;transition:transform .15s, box-shadow .15s}
+  .proyecto:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(59,51,85,.12)}
+  .proyecto h3{margin:0;font-size:19px;display:flex;align-items:center;gap:8px}
+  .proyecto h3 a{text-decoration:none;border-bottom:2px solid var(--melocoton)}
+  .proyecto p{margin:0;color:var(--suave);font-size:15.5px;flex:1}
+  .etiquetas{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+  .etiquetas span{font-size:12.5px;padding:3px 10px;border-radius:999px;background:rgba(138,90,122,.12);color:var(--malva);font-weight:600}
+  @media (prefers-color-scheme:dark){.etiquetas span{color:#e5bcd5;background:rgba(229,188,213,.12)}}
+  .privado{font-size:12.5px;color:var(--suave)}
+  .herramientas{display:flex;flex-wrap:wrap;gap:10px}
+  .herramientas span{border:1px solid var(--linea);background:var(--tarjeta);border-radius:12px;padding:8px 14px;font-weight:500}
+  details.carrera{margin-top:22px;background:var(--tarjeta);border:1px solid var(--linea);border-radius:14px;padding:12px 18px}
+  details.carrera summary{cursor:pointer;font-weight:600}
+  details.carrera ul{columns:2;padding-left:20px;margin:12px 0 4px}
+  .contacto{background:var(--tarjeta);border:1px solid var(--linea);border-radius:20px;padding:30px;text-align:center;margin:56px 0 0}
+  .contacto p{color:var(--suave);margin:0 0 18px}
+  .contacto .botones{justify-content:center}
+  .contacto .boton{background:var(--noche);color:var(--crema)}
+  footer{text-align:center;color:var(--suave);font-size:14px;padding:36px 0 44px}
+  [data-en]{}
+  @media (max-width:640px){.cielo nav a.ancla{display:none}.luna{width:56px;height:56px;top:92px;right:9%;box-shadow:-14px 8px 0 0 #fff1d6}.proyectos{grid-template-columns:1fr}details.carrera ul{columns:1}}
+</style>
+</head>
+<body>
+
+<header class="cielo">
+  <div class="envoltorio">
+    <nav aria-label="Principal">
+      <a class="marca" href="#">✦ Esther</a>
+      <a class="ancla" href="#proyectos" data-es="Proyectos" data-en="Projects">Proyectos</a>
+      <a class="ancla" href="#contacto" data-es="Contacto" data-en="Contact">Contacto</a>
+      <button class="idioma" id="idioma" type="button" aria-label="Cambiar idioma">EN</button>
+    </nav>
+    <div class="hero">
+      <h1>Esther García</h1>
+      <p class="linea" data-es="Ingeniera informática · Apps web e IA local" data-en="Computer engineer · Web apps and local AI">Ingeniera informática · Apps web e IA local</p>
+      <div class="botones">
+        <a class="boton lleno" href="#proyectos" data-es="Ver proyectos" data-en="See projects">Ver proyectos</a>
+        <a class="boton borde" href="https://github.com/stardusther">GitHub</a>
+        <a class="boton borde" href="https://es.linkedin.com/in/esthergarciagallego">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+  <div class="luna" aria-hidden="true"></div>
+  <span class="estrella" style="left:58%;top:70px;font-size:20px" aria-hidden="true">✦</span>
+  <span class="estrella" style="left:66%;top:190px;font-size:13px;animation-delay:1.5s" aria-hidden="true">✦</span>
+  <span class="estrella" style="left:92%;top:230px;font-size:16px;animation-delay:3s" aria-hidden="true">✦</span>
+  <span class="estrella" style="left:78%;top:150px;font-size:9px;animation-delay:.8s" aria-hidden="true">✦</span>
+  <svg class="colinas" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 70 C180 36 320 86 520 56 S860 26 1200 62 V110 H0Z" fill="#5b3f5f" opacity=".55"/>
+    <path d="M0 92 C220 68 420 108 700 84 S1020 70 1200 92 V110 H0Z" fill="var(--fondo)"/>
+  </svg>
+</header>
+
+<main class="envoltorio">
+  <section class="sobre" id="sobre">
+    <h2>☕ <span data-es="¡Hola!" data-en="Hi there!">¡Hola!</span></h2>
+    <p data-es="Soy Esther, ingeniera informática en Granada. Me gusta hacer herramientas útiles y con cariño: que sean fáciles de usar, que cuiden los datos de la gente y que resuelvan algo de verdad. Últimamente ando con IA local, apps web y algún que otro bot para mis partidas de rol."
+       data-en="I'm Esther, a computer engineer from Granada, Spain. I like building useful tools with care: easy to use, respectful of people's data, and solving a real problem. Lately I've been working with local AI, web apps and the odd bot for my board-game nights.">Soy Esther, ingeniera informática en Granada. Me gusta hacer herramientas útiles y con cariño: que sean fáciles de usar, que cuiden los datos de la gente y que resuelvan algo de verdad. Últimamente ando con IA local, apps web y algún que otro bot para mis partidas de rol.</p>
+  </section>
+
+  <section id="proyectos">
+    <h2>🌙 <span data-es="En lo que he estado trabajando" data-en="What I've been working on">En lo que he estado trabajando</span></h2>
+    <div class="proyectos">
+      <article class="proyecto">
+        <h3>🩺 <span data-es="Auditoría de historias clínicas" data-en="Clinical records audit">Auditoría de historias clínicas</span></h3>
+        <p data-es="Revisa historias clínicas y rellena el informe de calidad automáticamente, con una IA que funciona en el propio ordenador. Ningún dato sale a Internet."
+           data-en="Reviews clinical records and fills in the quality-audit report automatically, with an AI that runs on the computer itself. No data ever leaves the machine.">Revisa historias clínicas y rellena el informe de calidad automáticamente, con una IA que funciona en el propio ordenador. Ningún dato sale a Internet.</p>
+        <div class="etiquetas"><span>Python</span><span>Ollama</span><span>Docker</span></div>
+        <div class="privado" data-es="🔒 Código privado" data-en="🔒 Private code">🔒 Código privado</div>
+      </article>
+      <article class="proyecto">
+        <h3>🎲 BOTC Companion</h3>
+        <p data-es="Una app para el móvil que ayuda a dirigir partidas de Blood on the Clocktower, con o sin conexión: orden nocturno, recordatorios y guiones personalizados."
+           data-en="A phone app that helps run Blood on the Clocktower games, online or offline: night order, reminders and custom scripts.">Una app para el móvil que ayuda a dirigir partidas de Blood on the Clocktower, con o sin conexión: orden nocturno, recordatorios y guiones personalizados.</p>
+        <div class="etiquetas"><span>TypeScript</span><span>PWA</span><span>Firebase</span></div>
+        <div class="privado" data-es="🔒 Código privado" data-en="🔒 Private code">🔒 Código privado</div>
+      </article>
+      <article class="proyecto">
+        <h3>🧙 <a href="https://github.com/stardusther/ClockmakerBot">ClockmakerBot</a></h3>
+        <p data-es="Bot de Discord que organiza canales, roles y jugadores durante las partidas, con botones y ventanas."
+           data-en="Discord bot that manages channels, roles and players during games, with buttons and dialogs.">Bot de Discord que organiza canales, roles y jugadores durante las partidas, con botones y ventanas.</p>
+        <div class="etiquetas"><span>Python</span><span>discord.py</span></div>
+      </article>
+      <article class="proyecto">
+        <h3>🔴 <a href="https://github.com/stardusther/Conecta4Boom">Conecta4Boom</a></h3>
+        <p data-es="Una IA que juega a «Desconecta 4 Boom», una variante de Conecta 4, con minimax y poda alfa-beta (y suele ganar)."
+           data-en="An AI that plays “Desconecta 4 Boom”, a Connect Four variant, using minimax with alpha-beta pruning (and usually wins).">Una IA que juega a «Desconecta 4 Boom», una variante de Conecta 4, con minimax y poda alfa-beta (y suele ganar).</p>
+        <div class="etiquetas"><span>C++</span></div>
+      </article>
+    </div>
+
+    <details class="carrera">
+      <summary data-es="🎓 Proyectos de la carrera (UGR)" data-en="🎓 University projects (UGR)">🎓 Proyectos de la carrera (UGR)</summary>
+      <ul>
+        <li><a href="https://github.com/stardusther/Belkan">Belkan</a></li>
+        <li><a href="https://github.com/stardusther/Civitas">Civitas</a></li>
+        <li><a href="https://github.com/stardusther/DAI">DAI</a></li>
+        <li><a href="https://github.com/stardusther/SIBW">SIBW</a></li>
+        <li><a href="https://github.com/stardusther/IG-B">IG-B</a></li>
+        <li><a href="https://github.com/stardusther/Diccionario">Diccionario</a></li>
+        <li><a href="https://github.com/stardusther/Guia">Guia</a></li>
+        <li><a href="https://github.com/stardusther/Pila_max">Pila_max</a></li>
+      </ul>
+    </details>
+  </section>
+
+  <section id="herramientas">
+    <h2>🧺 <span data-es="Mi caja de herramientas" data-en="My toolbox">Mi caja de herramientas</span></h2>
+    <div class="herramientas">
+      <span>Python</span><span>TypeScript</span><span>Astro</span><span>Firebase</span><span>Docker</span>
+      <span>C++</span><span>Java</span><span>Git</span><span>Linux</span>
+    </div>
+  </section>
+
+  <section class="contacto" id="contacto">
+    <h2 style="justify-content:center">✉️ <span data-es="¿Hablamos?" data-en="Let's talk">¿Hablamos?</span></h2>
+    <p data-es="Si te interesa algo de lo que hago, escríbeme por LinkedIn." data-en="If anything here caught your eye, reach out on LinkedIn.">Si te interesa algo de lo que hago, escríbeme por LinkedIn.</p>
+    <div class="botones">
+      <a class="boton" href="https://es.linkedin.com/in/esthergarciagallego">LinkedIn</a>
+      <a class="boton" href="https://github.com/stardusther">GitHub</a>
+      <a class="boton" href="https://x.com/estheergarciaa">X</a>
+    </div>
+  </section>
+</main>
+
+<footer data-es="✦ gracias por pasarte, ponte cómodo ✦" data-en="✦ thanks for stopping by, make yourself at home ✦">✦ gracias por pasarte, ponte cómodo ✦</footer>
+
+<script>
+  // Cambio de idioma español/inglés (se recuerda en este navegador).
+  (function () {
+    const boton = document.getElementById("idioma");
+    let idioma;
+    try { idioma = localStorage.getItem("idioma"); } catch (e) {}
+    if (!idioma) idioma = (navigator.language || "es").startsWith("es") ? "es" : "en";
+    function aplicar(i) {
+      document.documentElement.lang = i;
+      document.querySelectorAll("[data-es]").forEach(el => { el.textContent = el.dataset[i]; });
+      boton.textContent = i === "es" ? "EN" : "ES";
+      document.title = i === "es" ? "Esther García · Ingeniera informática" : "Esther García · Computer engineer";
+    }
+    boton.addEventListener("click", () => {
+      idioma = idioma === "es" ? "en" : "es";
+      try { localStorage.setItem("idioma", idioma); } catch (e) {}
+      aplicar(idioma);
+    });
+    aplicar(idioma);
+  })();
+</script>
+</body>
+</html>
