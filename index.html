@@ -3,27 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Esther García · Ingeniera informática</title>
-<meta name="description" content="Esther García, ingeniera informática en Granada. Apps web e IA local.">
-<meta property="og:title" content="Esther García · Ingeniera informática">
-<meta property="og:description" content="Apps web e IA local. Herramientas útiles, hechas con cariño.">
+<title>Esther García · Desarrolladora backend</title>
+<meta name="description" content="Esther García, desarrolladora backend en Granada. Python, Django, apps web e IA local.">
+<meta property="og:title" content="Esther García · Desarrolladora backend">
+<meta property="og:description" content="Python, Django, apps web e IA local. Herramientas útiles, hechas con cariño.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233b3355'/%3E%3Cpath d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='%23ffe4d0'/%3E%3C/svg%3E">
 <style>
   /* Paleta «Atardecer»: lila, ciruela y melocotón. Sin recursos externos. */
   :root{
     --noche:#3b3355;--ciruela:#5b3f5f;--malva:#8a5a7a;--melocoton:#e8a87c;--crema:#fff7ed;
     --fondo:#fbf7f3;--tarjeta:#ffffff;--tinta:#2d2438;--suave:#6b5f72;--linea:#eadfd6;
+    --acento:#8a5a7a;--acento-fondo:rgba(138,90,122,.12);
     --serif:Georgia,"Times New Roman",serif;
     --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   }
   @media (prefers-color-scheme:dark){
-    :root{--fondo:#1d1826;--tarjeta:#271f33;--tinta:#f4ecf3;--suave:#bfb1c4;--linea:#3a2f47}
+    :root{--fondo:#1d1826;--tarjeta:#271f33;--tinta:#f4ecf3;--suave:#bfb1c4;--linea:#3a2f47;--acento:#e5bcd5;--acento-fondo:rgba(229,188,213,.12)}
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--fondo);color:var(--tinta);font-family:var(--sans);font-size:17px;line-height:1.6}
   a{color:inherit}
+  img{max-width:100%;display:block}
   .envoltorio{max-width:980px;margin:0 auto;padding:0 20px}
+  .ic{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .ic .relleno{fill:currentColor;stroke:none}
 
   /* Cabecera */
   .cielo{position:relative;overflow:hidden;color:var(--crema);
@@ -49,47 +53,103 @@
 
   /* Secciones */
   section{padding:56px 0 8px}
-  h2{font-family:var(--serif);font-size:30px;margin:0 0 18px;display:flex;align-items:center;gap:10px}
+  h2{font-family:var(--serif);font-size:30px;margin:0 0 18px;display:flex;align-items:center;gap:12px}
+  h2 .ic{width:30px;height:30px;color:var(--acento)}
   .sobre p{max-width:720px;font-size:18px;color:var(--tinta)}
+
+  /* Proyecto destacado */
+  .destacado{display:grid;grid-template-columns:1.2fr 1fr;gap:0;background:var(--tarjeta);border:1px solid var(--linea);border-radius:22px;overflow:hidden;margin-bottom:18px}
+  .destacado .captura{background:linear-gradient(160deg,#dbe7f1,#b7d0e5);padding:22px 0 0 22px;display:flex;align-items:flex-end}
+  .destacado .captura img{border-radius:12px 0 0 0;box-shadow:0 12px 34px rgba(30,50,69,.22);width:100%;height:100%;object-fit:cover;object-position:left top}
+  .destacado .texto{padding:26px 26px 22px;display:flex;flex-direction:column;gap:10px}
+  .destacado h3{margin:0;font-size:24px;display:flex;align-items:center;gap:10px}
+  .destacado h3 a{text-decoration:none;border-bottom:2px solid var(--melocoton)}
+  .destacado p{margin:0;color:var(--suave);font-size:16px}
+  .premio{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:#fdebdc;color:#8a4b22}
+  @media (prefers-color-scheme:dark){.premio{background:rgba(232,168,124,.18);color:#f4c6a5}}
+  .enlaces{display:flex;gap:14px;flex-wrap:wrap;margin-top:auto;padding-top:6px;font-size:15px;font-weight:600}
+  .enlaces a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--acento)}
+  .enlaces a:hover{text-decoration:underline}
+
   .proyectos{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px}
-  .proyecto{background:var(--tarjeta);border:1px solid var(--linea);border-radius:18px;padding:22px 22px 18px;display:flex;flex-direction:column;gap:8px;transition:transform .15s, box-shadow .15s}
-  .proyecto:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(59,51,85,.12)}
-  .proyecto h3{margin:0;font-size:19px;display:flex;align-items:center;gap:8px}
+  .proyecto{background:var(--tarjeta);border:1px solid var(--linea);border-radius:18px;padding:22px 22px 18px;display:flex;flex-direction:column;gap:8px;transition:transform .15s, box-shadow .15s;overflow:hidden}
+  .proyecto:hover,.destacado:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(59,51,85,.12)}
+  .destacado{transition:transform .15s, box-shadow .15s}
+  .proyecto h3{margin:0;font-size:19px;display:flex;align-items:center;gap:10px}
   .proyecto h3 a{text-decoration:none;border-bottom:2px solid var(--melocoton)}
+  .icono{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--acento-fondo);color:var(--acento);font-size:21px;flex:none}
   .proyecto p{margin:0;color:var(--suave);font-size:15.5px;flex:1}
+  .proyecto{position:relative}
+  .proyecto.con-miniatura{padding-right:118px}
+  .proyecto .miniatura{position:absolute;top:22px;right:22px;width:80px;height:80px;border-radius:12px;border:1px solid var(--linea);image-rendering:pixelated}
   .etiquetas{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-  .etiquetas span{font-size:12.5px;padding:3px 10px;border-radius:999px;background:rgba(138,90,122,.12);color:var(--malva);font-weight:600}
-  @media (prefers-color-scheme:dark){.etiquetas span{color:#e5bcd5;background:rgba(229,188,213,.12)}}
-  .privado{font-size:12.5px;color:var(--suave)}
-  .herramientas{display:flex;flex-wrap:wrap;gap:10px}
-  .herramientas span{border:1px solid var(--linea);background:var(--tarjeta);border-radius:12px;padding:8px 14px;font-weight:500}
+  .etiquetas span{font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--acento-fondo);color:var(--acento);font-weight:600}
+  .privado{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--suave)}
   details.carrera{margin-top:22px;background:var(--tarjeta);border:1px solid var(--linea);border-radius:14px;padding:12px 18px}
   details.carrera summary{cursor:pointer;font-weight:600}
+  details.carrera summary .ic{vertical-align:-3px;margin:0 6px 0 4px;color:var(--acento)}
   details.carrera ul{columns:2;padding-left:20px;margin:12px 0 4px}
+
+  /* Trayectoria */
+  .linea-tiempo{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  .hito{display:grid;grid-template-columns:44px 1fr;gap:16px;background:var(--tarjeta);border:1px solid var(--linea);border-radius:18px;padding:20px 22px}
+  .hito .icono{width:44px;height:44px;border-radius:12px;font-size:22px}
+  .hito h3{margin:0;font-size:18px}
+  .hito .donde{color:var(--suave);font-size:15px;margin:2px 0 8px}
+  .hito p{margin:0;color:var(--suave);font-size:15.5px}
+  .hito ul{margin:8px 0 0;padding-left:18px;color:var(--suave);font-size:15.5px}
+  .idiomas{margin:14px 0 0;color:var(--suave);font-size:15.5px}
+  .idiomas strong{color:var(--tinta)}
+
+  .herramientas{display:flex;flex-wrap:wrap;gap:10px}
+  .herramientas span{border:1px solid var(--linea);background:var(--tarjeta);border-radius:12px;padding:8px 14px;font-weight:500}
   .contacto{background:var(--tarjeta);border:1px solid var(--linea);border-radius:20px;padding:30px;text-align:center;margin:56px 0 0}
+  .contacto h2{justify-content:center}
   .contacto p{color:var(--suave);margin:0 0 18px}
   .contacto .botones{justify-content:center}
   .contacto .boton{background:var(--noche);color:var(--crema)}
+  @media (prefers-color-scheme:dark){.contacto .boton{background:var(--crema);color:var(--noche)}}
   footer{text-align:center;color:var(--suave);font-size:14px;padding:36px 0 44px}
-  [data-en]{}
-  @media (max-width:640px){.cielo nav a.ancla{display:none}.luna{width:56px;height:56px;top:92px;right:9%;box-shadow:-14px 8px 0 0 #fff1d6}.proyectos{grid-template-columns:1fr}details.carrera ul{columns:1}}
+  @media (max-width:760px){.destacado{grid-template-columns:1fr}.destacado .captura{padding:18px 0 0 18px;max-height:260px}}
+  @media (max-width:640px){.cielo nav a.ancla{display:none}.luna{width:44px;height:44px;top:72px;right:8%;box-shadow:-11px 6px 0 0 #fff1d6}.hero{padding-top:84px}.proyectos{grid-template-columns:1fr}details.carrera ul{columns:1}.hito{grid-template-columns:1fr;gap:10px}}
 </style>
 </head>
 <body>
+
+<!-- Iconos de línea propios, sin librerías externas -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-hola" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14.5c1 1.3 2.4 2 4 2s3-.7 4-2"/><circle class="relleno" cx="9" cy="10" r="1.1"/><circle class="relleno" cx="15" cy="10" r="1.1"/></symbol>
+  <symbol id="i-proyectos" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/></symbol>
+  <symbol id="i-trayectoria" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M3 13h18"/></symbol>
+  <symbol id="i-titulo" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5-10-5Z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v5"/></symbol>
+  <symbol id="i-herramientas" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+  <symbol id="i-correo" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-candado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-dado" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle class="relleno" cx="8" cy="8" r="1.5"/><circle class="relleno" cx="12" cy="12" r="1.5"/><circle class="relleno" cx="16" cy="16" r="1.5"/></symbol>
+  <symbol id="i-informe" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></symbol>
+  <symbol id="i-luna" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><circle class="relleno" cx="9" cy="14" r="1.3"/><circle class="relleno" cx="15" cy="14" r="1.3"/></symbol>
+  <symbol id="i-tablero" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.6"/><circle cx="12" cy="9" r="1.6"/><circle cx="16" cy="9" r="1.6"/><circle class="relleno" cx="8" cy="15" r="1.6"/><circle class="relleno" cx="12" cy="15" r="1.6"/><circle cx="16" cy="15" r="1.6"/></symbol>
+  <symbol id="i-descarga" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></symbol>
+  <symbol id="i-codigo" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/></symbol>
+  <symbol id="i-premio" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9 13.5 8 21l4-2 4 2-1-7.5"/></symbol>
+</svg>
 
 <header class="cielo">
   <div class="envoltorio">
     <nav aria-label="Principal">
       <a class="marca" href="#">✦ Esther</a>
       <a class="ancla" href="#proyectos" data-es="Proyectos" data-en="Projects">Proyectos</a>
+      <a class="ancla" href="#trayectoria" data-es="Trayectoria" data-en="Experience">Trayectoria</a>
       <a class="ancla" href="#contacto" data-es="Contacto" data-en="Contact">Contacto</a>
       <button class="idioma" id="idioma" type="button" aria-label="Cambiar idioma">EN</button>
     </nav>
     <div class="hero">
       <h1>Esther García</h1>
-      <p class="linea" data-es="Ingeniera informática · Apps web e IA local" data-en="Computer engineer · Web apps and local AI">Ingeniera informática · Apps web e IA local</p>
+      <p class="linea" data-es="Desarrolladora backend · Django, apps web e IA local" data-en="Backend developer · Django, web apps and local AI">Desarrolladora backend · Django, apps web e IA local</p>
       <div class="botones">
         <a class="boton lleno" href="#proyectos" data-es="Ver proyectos" data-en="See projects">Ver proyectos</a>
+        <a class="boton borde cv" href="cv/esther-garcia-cv-es.pdf" download><svg class="ic"><use href="#i-descarga"/></svg><span data-es="Descargar CV" data-en="Download CV">Descargar CV</span></a>
         <a class="boton borde" href="https://github.com/stardusther">GitHub</a>
         <a class="boton borde" href="https://es.linkedin.com/in/esthergarciagallego">LinkedIn</a>
       </div>
@@ -108,36 +168,52 @@
 
 <main class="envoltorio">
   <section class="sobre" id="sobre">
-    <h2>☕ <span data-es="¡Hola!" data-en="Hi there!">¡Hola!</span></h2>
-    <p data-es="Soy Esther, ingeniera informática en Granada. Me gusta hacer herramientas útiles y con cariño: que sean fáciles de usar, que cuiden los datos de la gente y que resuelvan algo de verdad. Últimamente ando con IA local, apps web y algún que otro bot para mis partidas de rol."
-       data-en="I'm Esther, a computer engineer from Granada, Spain. I like building useful tools with care: easy to use, respectful of people's data, and solving a real problem. Lately I've been working with local AI, web apps and the odd bot for my board-game nights.">Soy Esther, ingeniera informática en Granada. Me gusta hacer herramientas útiles y con cariño: que sean fáciles de usar, que cuiden los datos de la gente y que resuelvan algo de verdad. Últimamente ando con IA local, apps web y algún que otro bot para mis partidas de rol.</p>
+    <h2><svg class="ic"><use href="#i-hola"/></svg><span data-es="¡Hola!" data-en="Hi there!">¡Hola!</span></h2>
+    <p data-es="Soy Esther, ingeniera informática en Granada. Desde 2022 trabajo como desarrolladora backend con Python y Django. Me gusta hacer herramientas útiles y con cariño: que sean fáciles de usar, que cuiden los datos de la gente y que resuelvan algo de verdad. Últimamente ando con IA local, apps web y algún que otro bot para mis partidas de rol."
+       data-en="I'm Esther, a computer engineer from Granada, Spain. Since 2022 I've worked as a backend developer with Python and Django. I like building useful tools with care: easy to use, respectful of people's data, and solving a real problem. Lately I've been working with local AI, web apps and the odd bot for my game nights.">Soy Esther, ingeniera informática en Granada. Desde 2022 trabajo como desarrolladora backend con Python y Django. Me gusta hacer herramientas útiles y con cariño: que sean fáciles de usar, que cuiden los datos de la gente y que resuelvan algo de verdad. Últimamente ando con IA local, apps web y algún que otro bot para mis partidas de rol.</p>
   </section>
 
   <section id="proyectos">
-    <h2>🌙 <span data-es="En lo que he estado trabajando" data-en="What I've been working on">En lo que he estado trabajando</span></h2>
+    <h2><svg class="ic"><use href="#i-proyectos"/></svg><span data-es="En lo que he estado trabajando" data-en="What I've been working on">En lo que he estado trabajando</span></h2>
+
+    <article class="destacado">
+      <a class="captura" href="https://github.com/stardusther/meeplefy" tabindex="-1" aria-hidden="true">
+        <img src="img/meeplefy.webp" srcset="img/meeplefy-sm.webp 720w, img/meeplefy.webp 1440w" sizes="(max-width:760px) 100vw, 540px" width="1440" height="900" alt="" loading="lazy">
+      </a>
+      <div class="texto">
+        <span class="premio"><svg class="ic"><use href="#i-premio"/></svg><span data-es="TFG · Matrícula de Honor" data-en="Thesis · Highest honours">TFG · Matrícula de Honor</span></span>
+        <h3><span class="icono"><svg class="ic"><use href="#i-dado"/></svg></span><a href="https://github.com/stardusther/meeplefy">Meeplefy</a></h3>
+        <p data-es="Una app web para llevar tu afición a los juegos de mesa: tu colección, las partidas que juegas y sus estadísticas. Busca juegos en un catálogo de más de mil, compara precios en tiendas y te recomienda juegos nuevos con un modelo de lenguaje."
+           data-en="A web app for your board game hobby: your collection, the games you play and their stats. Search a catalog of over a thousand games, compare shop prices and get new game recommendations from a language model.">Una app web para llevar tu afición a los juegos de mesa: tu colección, las partidas que juegas y sus estadísticas. Busca juegos en un catálogo de más de mil, compara precios en tiendas y te recomienda juegos nuevos con un modelo de lenguaje.</p>
+        <div class="etiquetas"><span>Django</span><span>DRF</span><span>React</span><span>Celery</span><span>MariaDB</span><span>Docker</span><span>LLM</span></div>
+        <div class="enlaces"><a href="https://github.com/stardusther/meeplefy"><svg class="ic"><use href="#i-codigo"/></svg><span data-es="Ver el código" data-en="View the code">Ver el código</span></a></div>
+      </div>
+    </article>
+
     <div class="proyectos">
       <article class="proyecto">
-        <h3>🩺 <span data-es="Auditoría de historias clínicas" data-en="Clinical records audit">Auditoría de historias clínicas</span></h3>
+        <h3><span class="icono"><svg class="ic"><use href="#i-informe"/></svg></span><span data-es="Auditoría de historias clínicas" data-en="Clinical records audit">Auditoría de historias clínicas</span></h3>
         <p data-es="Revisa historias clínicas y rellena el informe de calidad automáticamente, con una IA que funciona en el propio ordenador. Ningún dato sale a Internet."
            data-en="Reviews clinical records and fills in the quality-audit report automatically, with an AI that runs on the computer itself. No data ever leaves the machine.">Revisa historias clínicas y rellena el informe de calidad automáticamente, con una IA que funciona en el propio ordenador. Ningún dato sale a Internet.</p>
         <div class="etiquetas"><span>Python</span><span>Ollama</span><span>Docker</span></div>
-        <div class="privado" data-es="🔒 Código privado" data-en="🔒 Private code">🔒 Código privado</div>
+        <div class="privado"><svg class="ic"><use href="#i-candado"/></svg><span data-es="Código privado" data-en="Private code">Código privado</span></div>
       </article>
       <article class="proyecto">
-        <h3>🎲 BOTC Companion</h3>
+        <h3><span class="icono"><svg class="ic"><use href="#i-luna"/></svg></span>BOTC Companion</h3>
         <p data-es="Una app para el móvil que ayuda a dirigir partidas de Blood on the Clocktower, con o sin conexión: orden nocturno, recordatorios y guiones personalizados."
            data-en="A phone app that helps run Blood on the Clocktower games, online or offline: night order, reminders and custom scripts.">Una app para el móvil que ayuda a dirigir partidas de Blood on the Clocktower, con o sin conexión: orden nocturno, recordatorios y guiones personalizados.</p>
         <div class="etiquetas"><span>TypeScript</span><span>PWA</span><span>Firebase</span></div>
-        <div class="privado" data-es="🔒 Código privado" data-en="🔒 Private code">🔒 Código privado</div>
+        <div class="privado"><svg class="ic"><use href="#i-candado"/></svg><span data-es="Código privado" data-en="Private code">Código privado</span></div>
       </article>
       <article class="proyecto">
-        <h3>🧙 <a href="https://github.com/stardusther/ClockmakerBot">ClockmakerBot</a></h3>
+        <h3><span class="icono"><svg class="ic"><use href="#i-bot"/></svg></span><a href="https://github.com/stardusther/ClockmakerBot">ClockmakerBot</a></h3>
         <p data-es="Bot de Discord que organiza canales, roles y jugadores durante las partidas, con botones y ventanas."
            data-en="Discord bot that manages channels, roles and players during games, with buttons and dialogs.">Bot de Discord que organiza canales, roles y jugadores durante las partidas, con botones y ventanas.</p>
         <div class="etiquetas"><span>Python</span><span>discord.py</span></div>
       </article>
-      <article class="proyecto">
-        <h3>🔴 <a href="https://github.com/stardusther/Conecta4Boom">Conecta4Boom</a></h3>
+      <article class="proyecto con-miniatura">
+        <img class="miniatura" src="img/conecta4boom.webp" width="80" height="80" alt="" loading="lazy">
+        <h3><span class="icono"><svg class="ic"><use href="#i-tablero"/></svg></span><a href="https://github.com/stardusther/Conecta4Boom">Conecta4Boom</a></h3>
         <p data-es="Una IA que juega a «Desconecta 4 Boom», una variante de Conecta 4, con minimax y poda alfa-beta (y suele ganar)."
            data-en="An AI that plays “Desconecta 4 Boom”, a Connect Four variant, using minimax with alpha-beta pruning (and usually wins).">Una IA que juega a «Desconecta 4 Boom», una variante de Conecta 4, con minimax y poda alfa-beta (y suele ganar).</p>
         <div class="etiquetas"><span>C++</span></div>
@@ -145,7 +221,7 @@
     </div>
 
     <details class="carrera">
-      <summary data-es="🎓 Proyectos de la carrera (UGR)" data-en="🎓 University projects (UGR)">🎓 Proyectos de la carrera (UGR)</summary>
+      <summary><svg class="ic"><use href="#i-titulo"/></svg><span data-es="Proyectos de la carrera (UGR)" data-en="University projects (UGR)">Proyectos de la carrera (UGR)</span></summary>
       <ul>
         <li><a href="https://github.com/stardusther/Belkan">Belkan</a></li>
         <li><a href="https://github.com/stardusther/Civitas">Civitas</a></li>
@@ -159,21 +235,48 @@
     </details>
   </section>
 
+  <section id="trayectoria">
+    <h2><svg class="ic"><use href="#i-trayectoria"/></svg><span data-es="Trayectoria" data-en="Experience and education">Trayectoria</span></h2>
+    <ol class="linea-tiempo">
+      <li class="hito">
+        <span class="icono"><svg class="ic"><use href="#i-codigo"/></svg></span>
+        <div>
+          <h3 data-es="Desarrolladora backend (Django)" data-en="Backend developer (Django)">Desarrolladora backend (Django)</h3>
+          <div class="donde" data-es="Nazaríes-Intelligenia · octubre 2022 – actualidad" data-en="Nazaríes-Intelligenia · October 2022 – present">Nazaríes-Intelligenia · octubre 2022 – actualidad</div>
+          <p data-es="Apps web con Django REST Framework para clientes institucionales, como la nueva aplicación interna de la Agencia de Salud Pública de Barcelona y varios proyectos del Ayuntamiento de Barcelona. Análisis de requisitos, Elasticsearch, integración con APIs externas, optimización de consultas y mantenimiento."
+             data-en="Web apps with Django REST Framework for public-sector clients, such as the new internal application of the Barcelona Public Health Agency and several projects for Barcelona City Council. Requirements analysis, Elasticsearch, external API integrations, query optimization and maintenance.">Apps web con Django REST Framework para clientes institucionales, como la nueva aplicación interna de la Agencia de Salud Pública de Barcelona y varios proyectos del Ayuntamiento de Barcelona. Análisis de requisitos, Elasticsearch, integración con APIs externas, optimización de consultas y mantenimiento.</p>
+        </div>
+      </li>
+      <li class="hito">
+        <span class="icono"><svg class="ic"><use href="#i-titulo"/></svg></span>
+        <div>
+          <h3 data-es="Grado en Ingeniería Informática" data-en="BSc in Computer Science">Grado en Ingeniería Informática</h3>
+          <div class="donde" data-es="Universidad de Granada · 2019 – 2023" data-en="University of Granada · 2019 – 2023">Universidad de Granada · 2019 – 2023</div>
+          <p data-es="Trabajo Fin de Grado: Meeplefy, una plataforma de gestión de juegos de mesa con recomendaciones personalizadas generadas con modelos de lenguaje. Nota final: Matrícula de Honor."
+             data-en="Final degree project: Meeplefy, a board game platform with personalized recommendations generated by language models. Final grade: highest honours (Matrícula de Honor).">Trabajo Fin de Grado: Meeplefy, una plataforma de gestión de juegos de mesa con recomendaciones personalizadas generadas con modelos de lenguaje. Nota final: Matrícula de Honor.</p>
+        </div>
+      </li>
+    </ol>
+    <p class="idiomas"><strong data-es="Idiomas:" data-en="Languages:">Idiomas:</strong> <span data-es="español e inglés (nativo), francés (A2) y coreano (básico)." data-en="Spanish and English (native), French (A2) and Korean (basic).">español e inglés (nativo), francés (A2) y coreano (básico).</span></p>
+  </section>
+
   <section id="herramientas">
-    <h2>🧺 <span data-es="Mi caja de herramientas" data-en="My toolbox">Mi caja de herramientas</span></h2>
+    <h2><svg class="ic"><use href="#i-herramientas"/></svg><span data-es="Mi caja de herramientas" data-en="My toolbox">Mi caja de herramientas</span></h2>
     <div class="herramientas">
-      <span>Python</span><span>TypeScript</span><span>Astro</span><span>Firebase</span><span>Docker</span>
+      <span>Python</span><span>Django / DRF</span><span>SQL</span><span>Elasticsearch</span><span>React</span>
+      <span>TypeScript</span><span>Astro</span><span>Firebase</span><span>Docker</span>
       <span>C++</span><span>Java</span><span>Git</span><span>Linux</span>
     </div>
   </section>
 
   <section class="contacto" id="contacto">
-    <h2 style="justify-content:center">✉️ <span data-es="¿Hablamos?" data-en="Let's talk">¿Hablamos?</span></h2>
+    <h2><svg class="ic"><use href="#i-correo"/></svg><span data-es="¿Hablamos?" data-en="Let's talk">¿Hablamos?</span></h2>
     <p data-es="Si te interesa algo de lo que hago, escríbeme por LinkedIn." data-en="If anything here caught your eye, reach out on LinkedIn.">Si te interesa algo de lo que hago, escríbeme por LinkedIn.</p>
     <div class="botones">
       <a class="boton" href="https://es.linkedin.com/in/esthergarciagallego">LinkedIn</a>
       <a class="boton" href="https://github.com/stardusther">GitHub</a>
       <a class="boton" href="https://x.com/estheergarciaa">X</a>
+      <a class="boton cv" href="cv/esther-garcia-cv-es.pdf" download><svg class="ic"><use href="#i-descarga"/></svg><span data-es="Descargar CV" data-en="Download CV">Descargar CV</span></a>
     </div>
   </section>
 </main>
@@ -190,8 +293,9 @@
     function aplicar(i) {
       document.documentElement.lang = i;
       document.querySelectorAll("[data-es]").forEach(el => { el.textContent = el.dataset[i]; });
+      document.querySelectorAll("a.cv").forEach(a => { a.href = "cv/esther-garcia-cv-" + i + ".pdf"; });
       boton.textContent = i === "es" ? "EN" : "ES";
-      document.title = i === "es" ? "Esther García · Ingeniera informática" : "Esther García · Computer engineer";
+      document.title = i === "es" ? "Esther García · Desarrolladora backend" : "Esther García · Backend developer";
     }
     boton.addEventListener("click", () => {
       idioma = idioma === "es" ? "en" : "es";
